@@ -444,6 +444,8 @@ public class TelegramBotService(
                 break;
 
             case "/help":
+                // Tower answers /help in Tower mode from its own list, which covers both apps.
+                if (UseTower) break;
                 await SendToChatAsync(chatId,
                     "📋 *Admin Commands:*\n" +
                     "/status - System status\n" +
