@@ -139,6 +139,14 @@ public static partial class FileNameParser
         return name;
     }
 
+    /// <summary>
+    /// A season pack's cleaned name without its pack words: "The Gilded Age S01 Complete" -> "The
+    /// Gilded Age". Only for names already known to hold episodes: "Open Season 2" is a film, which
+    /// is why <see cref="Parse"/> does not do this itself.
+    /// </summary>
+    public static string StripPackTag(string cleanName) =>
+        PackTagRegex().Replace(cleanName, "").Trim();
+
     public static (string Name, int? Year) ParseFolderName(string folderName)
     {
         var matchParen = FolderNameYearParenRegex().Match(folderName);
@@ -339,6 +347,11 @@ public static partial class FileNameParser
 
     [GeneratedRegex(@"[\s\.\(\[]((?:19|20)\d{2})[\s\.\)\]]")]
     private static partial Regex YearRegex();
+
+    // Everything from the first pack marker on, provided a title precedes it. "Complete" needs
+    // a following Season/Series/Collection or the end of the name, or it is part of the title.
+    [GeneratedRegex(@"\s+(?:S\d{1,2}\b|(?:Seasons?|Series)\s+S?\d{1,2}\b|(?:The\s+)?Complete(?:\s.*\b(?:Season|Series|Collection)\b|\s*$)).*$", RegexOptions.IgnoreCase)]
+    private static partial Regex PackTagRegex();
 
     [GeneratedRegex(@"\s+")]
     private static partial Regex CollapseWhitespaceRegex();

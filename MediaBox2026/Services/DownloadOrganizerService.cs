@@ -262,6 +262,12 @@ public class DownloadOrganizerService(
         var parsed = fileParsed;
         if (folderHint != null)
         {
+            // An episode inside a season pack: "S01 Complete" made the folder name longer than the
+            // file's, so it won the length test below and became a show of its own.
+            var hintName = fileParsed.IsTvShow
+                ? FileNameParser.StripPackTag(folderHint.CleanName)
+                : folderHint.CleanName;
+
             // Use folder name when the file name doesn't carry a meaningful clean name
             // (e.g., a generic name like "movie.mkv" or the folder name is richer)
             // A subtitle's filename describes a language, not a title — "Bahasa Indonesia.ind.srt",
@@ -271,15 +277,15 @@ public class DownloadOrganizerService(
             bool fileNameIsWeak = string.IsNullOrWhiteSpace(fileParsed.CleanName)
                 || FileNameParser.IsSubtitleFile(fileName)
                 || fileParsed.CleanName.Equals(Path.GetFileNameWithoutExtension(fileName), StringComparison.OrdinalIgnoreCase)
-                || fileParsed.CleanName.Length < folderHint.CleanName.Length;
+                || fileParsed.CleanName.Length < hintName.Length;
 
             if (fileNameIsWeak)
             {
-                logger.LogInformation("📂 Using folder name hint for classification: '{FolderName}'", folderHint.CleanName);
+                logger.LogInformation("📂 Using folder name hint for classification: '{FolderName}'", hintName);
                 parsed = new ParsedMediaInfo
                 {
                     OriginalFileName = fileParsed.OriginalFileName,
-                    CleanName = folderHint.CleanName,
+                    CleanName = hintName,
                     Year = fileParsed.Year ?? folderHint.Year,
                     Season = fileParsed.Season ?? folderHint.Season,
                     Episode = fileParsed.Episode ?? folderHint.Episode,
@@ -353,6 +359,19 @@ public class DownloadOrganizerService(
         return videos.OrderByDescending(v => new FileInfo(v).Length).First();
     }
 
+    /// <summary>
+    /// The library folder already holding this show, or null. FindTvShow answers from the DB, which
+    /// lags the disk by up to MediaScanHours, and the year lookup can time out; either way a show
+    /// whose folder exists got a second one. A year only separates folders when the release names it.
+    /// </summary>
+    public static string? MatchShowFolder(IEnumerable<string> folderNames, string name, int? year) =>
+        folderNames.FirstOrDefault(f =>
+        {
+            var (folderTitle, folderYear) = FileNameParser.ParseFolderName(f);
+            return FileNameParser.FuzzyMatch(folderTitle, name) == 1.0
+                && (year is null || folderYear is null || year == folderYear);
+        });
+
     private async Task MoveTvShowFileAsync(string filePath, ParsedMediaInfo parsed, MediaBoxSettings config, CancellationToken ct)
     {
         var show = catalog.FindTvShow(parsed.CleanName, parsed.Year);
@@ -361,6 +380,13 @@ public class DownloadOrganizerService(
         if (show != null)
         {
             baseDir = show.FolderPath;
+        }
+        else if (MatchShowFolder(
+            Directory.GetDirectories(config.TvShowsPath).Select(d => Path.GetFileName(d)),
+            parsed.CleanName, parsed.Year) is { } onDisk)
+        {
+            baseDir = Path.Combine(config.TvShowsPath, onDisk);
+            logger.LogInformation("Using existing folder not yet in the catalog: {Folder}", onDisk);
         }
         else
         {

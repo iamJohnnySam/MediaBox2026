@@ -231,4 +231,30 @@ Debug.Assert(FileNameParser.EpisodeTitleTokens("Paw Patrol Season 13 Complete 10
     Debug.Assert(allGone.Count == 4 && noneMoved.Count == 0);
 }
 
+// A season pack's folder name carries pack words that are not the title. Taken as-is it beat the
+// episode's own (correct, shorter) name and filed S01 under "The Gilded Age S01 Complete".
+static string Pack(string folder) => FileNameParser.StripPackTag(FileNameParser.Parse(folder).CleanName);
+Debug.Assert(Pack("The.Gilded.Age.S01.COMPLETE.720p.HMAX.WEBRip.x264-GalaxyTV[TGx]") == "The Gilded Age");
+Debug.Assert(Pack("The Gilded Age Season 1 Complete 720p") == "The Gilded Age");
+Debug.Assert(Pack("The Gilded Age Seasons 1 to 3 720p") == "The Gilded Age");
+Debug.Assert(Pack("The Gilded Age Season 01 S01 720p") == "The Gilded Age");
+Debug.Assert(Pack("The Gilded Age - The Complete First Season 720p") == "The Gilded Age");
+Debug.Assert(Pack("The Gilded Age Complete Series 720p") == "The Gilded Age");
+Debug.Assert(Pack("Gravity Falls S01-S02 (2012-)") == "Gravity Falls");
+Debug.Assert(Pack("Go.Go.Cory.Carson.S05.720p.NF.WEBRip.DDP5.1.x264-LAZY[eztv.re]") == "Go Go Cory Carson");
+// titles that merely resemble a pack tag stay whole, and a name is never stripped to nothing
+Debug.Assert(Pack("The Complete Guide To Everything 720p") == "The Complete Guide To Everything");
+Debug.Assert(Pack("Series Of Unfortunate Events 720p") == "Series Of Unfortunate Events");
+Debug.Assert(Pack("Season 1") == "Season 1");
+Debug.Assert(Pack("We Bare Bears 720p") == "We Bare Bears");
+
+// The catalog DB lags the disk by up to MediaScanHours and TVmaze lookups time out, so a show
+// folder already on disk must be found by name before a new one is created.
+string[] lib = ["The Gilded Age (2022)", "Ted (2024)", "Ted Lasso (2020)", "Rugrats (2021)"];
+Debug.Assert(DownloadOrganizerService.MatchShowFolder(lib, "The Gilded Age", null) == "The Gilded Age (2022)");
+Debug.Assert(DownloadOrganizerService.MatchShowFolder(lib, "Ted", null) == "Ted (2024)");         // not Ted Lasso
+Debug.Assert(DownloadOrganizerService.MatchShowFolder(lib, "Rugrats", 1991) == null);             // a remake is its own show
+Debug.Assert(DownloadOrganizerService.MatchShowFolder(lib, "Rugrats", 2021) == "Rugrats (2021)");
+Debug.Assert(DownloadOrganizerService.MatchShowFolder(lib, "The Wire", null) == null);
+
 Console.WriteLine("ok");
