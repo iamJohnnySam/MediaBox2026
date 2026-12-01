@@ -479,10 +479,7 @@ public class TransmissionMonitorService(
 
             var sizeGB = item.TotalSize / 1_073_741_824.0;
             var messageId = await telegram.SendInlineKeyboardAsync(
-                $"⚠️ Large torrent detected from RSS feed\n\n" +
-                $"📦 {item.TorrentName}\n" +
-                $"📊 Size: {sizeGB:N2} GB\n\n" +
-                $"This torrent has been paused. Resume download?",
+                $"⚠️ Paused a large torrent ({sizeGB:N2} GB) — resume?\n{item.TorrentName}",
                 [
                     [
                         new InlineButton { Text = "✅ Resume", CallbackData = $"{callbackId}:resume" },
