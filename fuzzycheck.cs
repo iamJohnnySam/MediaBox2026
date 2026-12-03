@@ -274,4 +274,16 @@ Debug.Assert(FileNameParser.IsExtrasFolder("Bonus Looney Tunes Cartoons"));
 Debug.Assert(!FileNameParser.IsExtrasFolder("Season 01"));
 Debug.Assert(!FileNameParser.IsExtrasFolder("Bonanza Bunny"));
 Debug.Assert(!FileNameParser.IsExtrasFolder("Specials"));
+
+// a release's year never falls back to a show of another year ("Scrubs 2026" is not "Scrubs (2001)")
+var scrubs01 = new MediaBox2026.Models.TvShow { Name = "Scrubs", Year = 2001, LatestSeason = 9 };
+var bluey = new MediaBox2026.Models.TvShow { Name = "Bluey", Year = null };
+Debug.Assert(MediaCatalogService.PickByYear([scrubs01], 2026) == null);
+Debug.Assert(MediaCatalogService.PickByYear([scrubs01], 2001) == scrubs01);
+Debug.Assert(MediaCatalogService.PickByYear([scrubs01], null) == scrubs01);
+Debug.Assert(MediaCatalogService.PickByYear([bluey], 2018) == bluey);              // a folder with no year still matches
+var scrubs26 = new MediaBox2026.Models.TvShow { Name = "Scrubs", Year = 2026 };
+Debug.Assert(MediaCatalogService.PickByYear([scrubs01, scrubs26], 2026) == scrubs26);
+var p = FileNameParser.Parse("Scrubs 2026 S02E09 480p x264-mSD EZTV");
+Debug.Assert(p.CleanName == "Scrubs" && p.Year == 2026 && p.Season == 2);
 Console.WriteLine("ok");

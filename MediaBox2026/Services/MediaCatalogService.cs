@@ -610,28 +610,11 @@ public class MediaCatalogService(
     /// <summary>Same-show lookup used by the episode checks: fuzzy on name, year preferred.</summary>
     private TvShow? MatchShowForEpisode(string showName, int? year)
     {
-        var shows = db.TvShows.FindAll().ToList();
-
-        TvShow? match = null;
-        if (year.HasValue)
-        {
-            match = shows.FirstOrDefault(s =>
-                FileNameParser.FuzzyMatch(s.Name, showName) >= 0.5 &&
-                s.Year == year);
-
-            if (match == null)
-            {
-                match = shows.FirstOrDefault(s =>
-                    FileNameParser.FuzzyMatch(s.Name, showName) >= 0.5 &&
-                    !s.Year.HasValue);
-            }
-        }
-
-        return match ?? shows
+        var ranked = db.TvShows.FindAll()
             .Where(s => FileNameParser.FuzzyMatch(s.Name, showName) >= 0.5)
             .OrderByDescending(s => s.Year.HasValue ? 1 : 0)
-            .ThenByDescending(s => s.LatestSeason)
-            .FirstOrDefault();
+            .ThenByDescending(s => s.LatestSeason);
+        return PickByYear(ranked, year);
     }
 
     /// <summary>Token overlap at or above this reads as the same episode content.</summary>
@@ -739,6 +722,20 @@ public class MediaCatalogService(
         return hasIt;
     }
 
+    /// <summary>
+    /// The best-ranked show the year allows: with no year, the first; with one, the first of that year,
+    /// else the first with no year. Never a show of another year: "Scrubs 2026" would fall back to
+    /// "Scrubs (2001)", whose season 9 makes every revival episode an "old season" the RSS monitor skips.
+    /// Same rule as DownloadOrganizerService.MatchShowFolder.
+    /// </summary>
+    public static TvShow? PickByYear(IEnumerable<TvShow> ranked, int? year)
+    {
+        var list = ranked.ToList();
+        return year is null
+            ? list.FirstOrDefault()
+            : list.FirstOrDefault(s => s.Year == year) ?? list.FirstOrDefault(s => s.Year is null);
+    }
+
     public TvShow? FindTvShow(string name, int? year = null)
     {
         var shows = db.TvShows.FindAll().ToList();
@@ -753,18 +750,7 @@ public class MediaCatalogService(
             .ThenByDescending(x => x.Score)
             .ToList();
 
-        TvShow? result = null;
-        if (year.HasValue)
-        {
-            result = candidates.FirstOrDefault(x => x.Show.Year == year).Show;
-
-            if (result == null)
-            {
-                result = candidates.FirstOrDefault(x => !x.Show.Year.HasValue).Show;
-            }
-        }
-
-        result ??= candidates.FirstOrDefault().Show;
+        var result = PickByYear(candidates.Select(x => x.Show), year);
 
         logger.LogInformation("FindTvShow: '{Name}' (year: {Year}) -> Matched folder: '{Result}' (year: {ResultYear}, score: {Score})", 
             name, year, result?.Name ?? "none", result?.Year,
