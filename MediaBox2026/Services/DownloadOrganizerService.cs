@@ -252,9 +252,10 @@ public class DownloadOrganizerService(
 
         try
         {
-            // Empty subfolders (Featurettes/ once its files are gone) still count as "not empty" to
-            // EnumerateFileSystemEntries, which left the torrent folder behind in Downloads.
-            if (hasMediaFiles && Directory.Exists(dirPath) && !Directory.EnumerateFiles(dirPath, "*", SearchOption.AllDirectories).Any())
+            // A torrent folder with no files left goes, empty subfolders (Subs/, Other/, Season 1/) and all.
+            // It used to need hasMediaFiles too, so a folder stranded by an earlier run (when empty
+            // subfolders still counted as content) was never removed. Active torrents never get here.
+            if (Directory.Exists(dirPath) && !Directory.EnumerateFiles(dirPath, "*", SearchOption.AllDirectories).Any())
                 Directory.Delete(dirPath, recursive: true);
         }
         catch (Exception ex)
