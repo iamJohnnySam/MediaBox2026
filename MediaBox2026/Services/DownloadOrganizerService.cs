@@ -210,15 +210,23 @@ public class DownloadOrganizerService(
         // establishes one — in Directory.GetFiles order it could arrive first and go to Unknown.
         var allFiles = Directory.GetFiles(dirPath, "*.*", SearchOption.AllDirectories)
             .OrderBy(f => FileNameParser.IsSubtitleFile(f) ? 1 : 0)
+            .ThenBy(f => f, StringComparer.Ordinal)
             .ToArray();
         var hasMediaFiles = false;
 
-        foreach (var file in allFiles)
+        // Bonus files (Featurettes/, Extras/, ...) wait until the feature or episodes have a library
+        // folder and then go with them; on their own they parse as films and all landed in one Movies folder.
+        bool InExtras(string f) => Path.GetRelativePath(dirPath, Path.GetDirectoryName(f)!)
+            .Split(Path.DirectorySeparatorChar).Any(FileNameParser.IsExtrasFolder);
+        var extras = allFiles.Where(InExtras).ToArray();
+        (string Dir, bool IsTv)? home = null;
+
+        foreach (var file in allFiles.Except(extras))
         {
             if (FileNameParser.IsMediaFile(file) || FileNameParser.IsSubtitleFile(file))
             {
                 hasMediaFiles = true;
-                await MoveMediaFileAsync(file, config, ct, folderParsed);
+                home ??= await MoveMediaFileAsync(file, config, ct, folderParsed);
             }
             else
             {
@@ -226,9 +234,27 @@ public class DownloadOrganizerService(
             }
         }
 
+        foreach (var file in extras)
+        {
+            if (!FileNameParser.IsMediaFile(file) && !FileNameParser.IsSubtitleFile(file))
+                MoveToUnknown(file, config);
+            else if (home is { } h)
+            {
+                hasMediaFiles = true;
+                await MoveExtraAsync(file, h.Dir, h.IsTv, config, ct);
+            }
+            else
+            {
+                hasMediaFiles = true;
+                await MoveMediaFileAsync(file, config, ct, folderParsed);
+            }
+        }
+
         try
         {
-            if (hasMediaFiles && Directory.Exists(dirPath) && !Directory.EnumerateFileSystemEntries(dirPath).Any())
+            // Empty subfolders (Featurettes/ once its files are gone) still count as "not empty" to
+            // EnumerateFileSystemEntries, which left the torrent folder behind in Downloads.
+            if (hasMediaFiles && Directory.Exists(dirPath) && !Directory.EnumerateFiles(dirPath, "*", SearchOption.AllDirectories).Any())
                 Directory.Delete(dirPath, recursive: true);
         }
         catch (Exception ex)
@@ -251,7 +277,8 @@ public class DownloadOrganizerService(
         return false;
     }
 
-    private async Task MoveMediaFileAsync(string filePath, MediaBoxSettings config, CancellationToken ct, ParsedMediaInfo? folderHint = null)
+    /// <returns>The library folder the file went to and whether it is a show's, or null if it went to Unknown.</returns>
+    private async Task<(string Dir, bool IsTv)?> MoveMediaFileAsync(string filePath, MediaBoxSettings config, CancellationToken ct, ParsedMediaInfo? folderHint = null)
     {
         var fileName = Path.GetFileName(filePath);
         var fileParsed = FileNameParser.Parse(fileName);
@@ -310,14 +337,10 @@ public class DownloadOrganizerService(
         logger.LogInformation("✅ Final classification: CleanName='{CleanName}', Year={Year}, IsTvShow={IsTvShow}",
             parsed.CleanName, parsed.Year, parsed.IsTvShow);
 
-        if (parsed.IsTvShow)
-        {
-            await MoveTvShowFileAsync(filePath, parsed, config, ct);
-        }
-        else
-        {
-            await MoveMovieFileAsync(filePath, parsed, config, ct);
-        }
+        var dir = parsed.IsTvShow
+            ? await MoveTvShowFileAsync(filePath, parsed, config, ct)
+            : await MoveMovieFileAsync(filePath, parsed, config, ct);
+        return dir is null ? null : (dir, parsed.IsTvShow);
     }
 
     /// <summary>
@@ -372,7 +395,7 @@ public class DownloadOrganizerService(
                 && (year is null || folderYear is null || year == folderYear);
         });
 
-    private async Task MoveTvShowFileAsync(string filePath, ParsedMediaInfo parsed, MediaBoxSettings config, CancellationToken ct)
+    private async Task<string?> MoveTvShowFileAsync(string filePath, ParsedMediaInfo parsed, MediaBoxSettings config, CancellationToken ct)
     {
         var show = catalog.FindTvShow(parsed.CleanName, parsed.Year);
         string baseDir;
@@ -420,7 +443,7 @@ public class DownloadOrganizerService(
             {
                 logger.LogInformation("📝 Subtitle with no matching show, sending to Unknown: {File}", Path.GetFileName(filePath));
                 MoveToUnknown(filePath, config);
-                return;
+                return null;
             }
             else
             {
@@ -434,7 +457,9 @@ public class DownloadOrganizerService(
         Directory.CreateDirectory(seasonDir);
 
         var destName = Path.GetFileName(filePath);
-        if (FileNameParser.IsSubtitleFile(filePath))
+        if (!FileNameParser.IsSubtitleFile(filePath))
+            destName = FileNameParser.WithSeasonTag(destName, parsed.Season.Value);
+        else
         {
             var video = FindVideoFor(seasonDir, parsed.Season, parsed.Episode);
             if (video == null)
@@ -442,7 +467,7 @@ public class DownloadOrganizerService(
                 logger.LogInformation("📝 No S{Season:D2}E{Episode:D2} video to attach subtitle to, sending to Unknown: {File}",
                     parsed.Season!.Value, parsed.Episode ?? 0, destName);
                 MoveToUnknown(filePath, config);
-                return;
+                return null;
             }
             destName = BuildSubtitleName(Path.GetFileName(video), destName);
         }
@@ -456,9 +481,10 @@ public class DownloadOrganizerService(
         logger.LogInformation(msg);
         state.AddActivity(msg);
         await telegram.SendSubscribersMessageAsync(msg, ct);
+        return baseDir;
     }
 
-    private async Task MoveMovieFileAsync(string filePath, ParsedMediaInfo parsed, MediaBoxSettings config, CancellationToken ct)
+    private async Task<string?> MoveMovieFileAsync(string filePath, ParsedMediaInfo parsed, MediaBoxSettings config, CancellationToken ct)
     {
         var movie = catalog.FindMovie(parsed.CleanName, parsed.Year);
         string destDir;
@@ -502,7 +528,7 @@ public class DownloadOrganizerService(
                 // after subtitle languages appeared under Movies (issue #5).
                 logger.LogInformation("📝 Subtitle with no matching video, sending to Unknown: {File}", Path.GetFileName(filePath));
                 MoveToUnknown(filePath, config);
-                return;
+                return null;
             }
             else
             {
@@ -521,7 +547,7 @@ public class DownloadOrganizerService(
                 logger.LogInformation("📝 No video in {Folder} to attach subtitle to, sending to Unknown: {File}",
                     Path.GetFileName(destDir), destName);
                 MoveToUnknown(filePath, config);
-                return;
+                return null;
             }
             destName = BuildSubtitleName(Path.GetFileName(video), destName);
         }
@@ -532,6 +558,44 @@ public class DownloadOrganizerService(
 
         File.Move(filePath, destPath);
         var msg = $"🎬 Organized: {Path.GetFileName(filePath)} → {Path.GetFileName(destDir)}/";
+        logger.LogInformation(msg);
+        state.AddActivity(msg);
+        await telegram.SendSubscribersMessageAsync(msg, ct);
+        return destDir;
+    }
+
+    /// <summary>
+    /// A bonus file filed with the item it came with. A show's goes to Season 00 as the next S00Exx:
+    /// Jellyfin and AtomTVOS both list specials, while AtomTVOS skips an extras folder. A film's goes to
+    /// its extras folder (Jellyfin's convention); beside the feature AtomTVOS could take it for the film.
+    /// </summary>
+    private async Task MoveExtraAsync(string filePath, string home, bool isTv, MediaBoxSettings config, CancellationToken ct)
+    {
+        var name = Path.GetFileName(filePath);
+        string dir;
+        if (isTv)
+        {
+            // ponytail: a show's bonus subtitle can't be paired to its renamed S00Exx video, so it goes to Unknown
+            if (FileNameParser.IsSubtitleFile(filePath)) { MoveToUnknown(filePath, config); return; }
+            dir = Path.Combine(home, "Season 00");
+            Directory.CreateDirectory(dir);
+            var next = Directory.GetFiles(dir).Where(FileNameParser.IsMediaFile)
+                .Select(f => FileNameParser.Parse(Path.GetFileName(f)))
+                .Where(p => p.Season == 0).Select(p => p.Episode ?? 0)
+                .DefaultIfEmpty(0).Max() + 1;
+            name = $"S00E{next:D2} - {name}";
+        }
+        else
+        {
+            dir = Path.Combine(home, "extras");
+            Directory.CreateDirectory(dir);
+        }
+
+        var destPath = Path.Combine(dir, name);
+        if (File.Exists(destPath))
+            destPath = GetUniquePath(destPath);
+        File.Move(filePath, destPath);
+        var msg = $"🎁 Organized extra: {Path.GetFileName(filePath)} → {Path.GetFileName(home)}/{Path.GetFileName(dir)}/";
         logger.LogInformation(msg);
         state.AddActivity(msg);
         await telegram.SendSubscribersMessageAsync(msg, ct);

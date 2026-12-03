@@ -257,4 +257,21 @@ Debug.Assert(DownloadOrganizerService.MatchShowFolder(lib, "Rugrats", 1991) == n
 Debug.Assert(DownloadOrganizerService.MatchShowFolder(lib, "Rugrats", 2021) == "Rugrats (2021)");
 Debug.Assert(DownloadOrganizerService.MatchShowFolder(lib, "The Wire", null) == null);
 
+
+// season-less episodes get their season written in (Jellyfin can't read a bare E16), tagged names untouched
+Debug.Assert(FileNameParser.WithSeasonTag("Looney Tunes Bugs Bunny - E16 - Hot Cross Bunny (1948) (1080p BluRay x265 Garshasp).mkv", 1)
+    == "Looney Tunes Bugs Bunny - S01E16 - Hot Cross Bunny (1948) (1080p BluRay x265 Garshasp).mkv");
+Debug.Assert(FileNameParser.WithSeasonTag("PLANET SHEEN - Ep. 02-03 - Title.mkv", 1) == "PLANET SHEEN - S01E02-E03 - Title.mkv");
+Debug.Assert(FileNameParser.WithSeasonTag("The.Office.S01E03.mkv", 1) == "The.Office.S01E03.mkv");
+Debug.Assert(FileNameParser.WithSeasonTag("Movie (2020).mkv", 1) == "Movie (2020).mkv");
+Debug.Assert(FileNameParser.Parse("Looney Tunes Bugs Bunny - S01E60 - (Blooper) Bunny! - Bugs Bunny’s 51st and a 1-2 Anniversary Spectacular (1991).mkv").Episode == 60);
+Debug.Assert(FileNameParser.Parse("S00E07 - Bonus.mkv") is { Season: 0, Episode: 7 });
+
+// torrent bonus folders
+Debug.Assert(FileNameParser.IsExtrasFolder("Featurettes"));
+Debug.Assert(FileNameParser.IsExtrasFolder("Behind the Tunes"));
+Debug.Assert(FileNameParser.IsExtrasFolder("Bonus Looney Tunes Cartoons"));
+Debug.Assert(!FileNameParser.IsExtrasFolder("Season 01"));
+Debug.Assert(!FileNameParser.IsExtrasFolder("Bonanza Bunny"));
+Debug.Assert(!FileNameParser.IsExtrasFolder("Specials"));
 Console.WriteLine("ok");

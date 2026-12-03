@@ -296,6 +296,36 @@ public static partial class FileNameParser
             .ToHashSet();
     }
 
+    /// <summary>
+    /// "Show - E16 - Title.mkv" → "Show - S01E16 - Title.mkv"; a name already carrying a season is
+    /// returned as is. Jellyfin reads no episode number from a bare "E16" even inside "Season 01" (it
+    /// took the "1-2" later in one title for the number instead), so the season goes into the name.
+    /// </summary>
+    public static string WithSeasonTag(string fileName, int season)
+    {
+        var stem = Path.GetFileNameWithoutExtension(fileName);
+        Regex[] tagged = [SeasonEpisodeRegex1(), SeasonEpisodeRegex2(), SeasonEpisodeRegex3(),
+                          SeasonEpisodeRegex4(), SeasonEpisodeRegex5(), SeasonEpisodeRegex6()];
+        if (tagged.Any(r => r.IsMatch(stem))) return fileName;
+
+        var m = EpisodeOnlyRegex().Match(stem);
+        if (!m.Success) m = BareEpisodeRegex().Match(stem);
+        if (!m.Success) return fileName;
+
+        var tag = $"S{season:D2}E{int.Parse(m.Groups[1].Value):D2}";
+        if (m.Groups.Count > 2 && m.Groups[2].Success) tag += $"-E{int.Parse(m.Groups[2].Value):D2}";
+        return stem[..m.Index] + tag + stem[(m.Index + m.Length)..] + Path.GetExtension(fileName);
+    }
+
+    /// <summary>
+    /// A torrent subfolder holding bonus material rather than the feature or episodes: Jellyfin's extra
+    /// folder names plus release habits ("Bonus Looney Tunes Cartoons", "Behind the Tunes").
+    /// </summary>
+    public static bool IsExtrasFolder(string folderName) => ExtrasFolderRegex().IsMatch(folderName.Trim());
+
+    [GeneratedRegex(@"^(featurettes?|extras?|bonus\b.*|behind the .*|special features|deleted scenes|interviews|trailers|shorts)$", RegexOptions.IgnoreCase)]
+    private static partial Regex ExtrasFolderRegex();
+
     [GeneratedRegex(@"[^\p{L}\p{N}]+")]
     private static partial Regex PunctuationRegex();
 
