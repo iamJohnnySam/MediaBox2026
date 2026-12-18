@@ -134,13 +134,17 @@ public class DownloadOrganizerService(
                 Directory.CreateDirectory(config.MoviesPath);
             }
 
+            // Every torrent Transmission still holds waits, finished or not. "Finished" is percentDone = 1,
+            // which comes before Transmission has moved the files out of its incomplete-dir: on 18 Dec 2026
+            // a season pack was organized with only S01E01 moved in, and E02-E08 arrived a moment later.
+            // TransmissionMonitorService removes each finished torrent (keeping its files) once it is
+            // done with it, so the next cycle sees the whole folder.
             var activeTorrents = await transmission.GetTorrentsAsync(ct);
             var activeNames = activeTorrents
-                .Where(t => !t.IsFinished)
                 .Select(t => t.Name)
                 .ToHashSet(StringComparer.OrdinalIgnoreCase);
 
-            logger.LogDebug("{Count} active torrents to skip during organization", activeNames.Count);
+            logger.LogDebug("{Count} torrents still in Transmission to skip during organization", activeNames.Count);
 
             var movedAny = false;
             var entries = Directory.GetFileSystemEntries(config.DownloadsPath);
@@ -155,7 +159,7 @@ public class DownloadOrganizerService(
                 if (activeNames.Contains(name))
                 {
                     skippedCount++;
-                    logger.LogDebug("Skipping active torrent: {Name}", name);
+                    logger.LogDebug("Waiting for Transmission to release: {Name}", name);
                     continue;
                 }
 
@@ -254,7 +258,7 @@ public class DownloadOrganizerService(
         {
             // A torrent folder with no files left goes, empty subfolders (Subs/, Other/, Season 1/) and all.
             // It used to need hasMediaFiles too, so a folder stranded by an earlier run (when empty
-            // subfolders still counted as content) was never removed. Active torrents never get here.
+            // subfolders still counted as content) was never removed. Torrents still in Transmission never get here.
             if (Directory.Exists(dirPath) && !Directory.EnumerateFiles(dirPath, "*", SearchOption.AllDirectories).Any())
                 Directory.Delete(dirPath, recursive: true);
         }
