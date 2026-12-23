@@ -9,7 +9,6 @@ A self-hosted **Blazor Server** media management dashboard built with **.NET 10*
 - **Transmission Integration** — Monitors active torrents via the Transmission RPC API and tracks download progress.
 - **Download Organizer** — Moves completed downloads into the correct library folders based on parsed file names.
 - **Movie Watchlist** — Maintains a movie watchlist and periodically checks for availability.
-- **YouTube Downloader** — Schedules and downloads YouTube videos/streams using `yt-dlp`, with archive tracking to avoid duplicates.
 - **Jellyfin Integration** — Communicates with a Jellyfin media server to trigger library refreshes.
 - **Telegram Bot** — Provides a Telegram bot interface for notifications, authentication, and remote commands.
 - **Crash Reporter** — Captures unhandled exceptions and error logs, saves crash data, and sends Telegram alerts.
@@ -23,7 +22,6 @@ A self-hosted **Blazor Server** media management dashboard built with **.NET 10*
 | Database | [SQLite](https://www.sqlite.org/) (via Microsoft.Data.Sqlite) |
 | Torrent Client | [Transmission](https://transmissionbt.com/) (via RPC) |
 | Media Server | [Jellyfin](https://jellyfin.org/) |
-| YouTube | [yt-dlp](https://github.com/yt-dlp/yt-dlp) |
 | Messaging | Telegram Bot API |
 
 ## Prerequisites
@@ -31,7 +29,6 @@ A self-hosted **Blazor Server** media management dashboard built with **.NET 10*
 - [.NET 10 SDK](https://dotnet.microsoft.com/download)
 - [Transmission](https://transmissionbt.com/) with RPC enabled
 - [Jellyfin](https://jellyfin.org/) media server
-- [yt-dlp](https://github.com/yt-dlp/yt-dlp) installed and on `PATH`
 - A Telegram bot token (from [@BotFather](https://t.me/BotFather))
 
 ## Configuration
@@ -50,7 +47,6 @@ Application settings are defined in `appsettings.json` under the `MediaBox` sect
     "TransmissionRpcUrl": "http://localhost:9091/transmission/rpc",
     "JellyfinUrl": "http://localhost:8096",
     "RssFeedUrl": "<your-rss-feed-url>",
-    "YtDlpArchivePath": "/home/user/.config/ytdl-archive.txt",
     "CrashDataPath": "/molecule/Media/MediaBox/crashes",
     "RssFeedCheckMinutes": 30,
     "TransmissionCheckMinutes": 5,
@@ -142,8 +138,6 @@ MediaBox sends the following notifications to your authenticated chat automatica
 | **Movie organized** | `🎬 Organized: <file> → <folder>/` — When a completed download is moved to the movie library |
 | **Watchlist movie found** | `🎬 Found: <title> (<year>) — Quality: <quality> \| Size: <size> — Download?` — Interactive Download/Skip buttons when a watchlist movie becomes available |
 | **Watchlist movie downloading** | `📥 Downloading: <title> (<year>) [<quality>]` — After you confirm a watchlist download |
-| **YouTube download completed** | `📹 YouTube downloaded: <title>` — When a scheduled yt-dlp download finishes |
-| **YouTube download issue** | `⚠️ YouTube issue (<title>): <error>` — When yt-dlp exits with a non-zero code |
 | **Error/crash alert** | `🚨 <level>: [<service>] <message>` — When an error or critical log entry is detected |
 | **Unhandled exception** | `💀 CRITICAL [<source>]: <message>` — On unhandled exceptions, with crash data saved to disk |
 
@@ -163,7 +157,6 @@ MediaBox2026/
 │   ├── TransmissionMonitorService.cs # Torrent progress monitor
 │   ├── DownloadOrganizerService.cs# Sorts completed downloads into libraries
 │   ├── MovieWatchlistService.cs   # Movie watchlist checker
-│   ├── YouTubeDownloadService.cs  # Scheduled yt-dlp downloads
 │   ├── JellyfinClient.cs         # Jellyfin API client
 │   ├── TelegramBotService.cs     # Telegram bot + notifications
 │   ├── FileNameParser.cs         # Media filename parsing utilities
@@ -201,7 +194,6 @@ A roadmap of enhancements to evolve MediaBox into a fully personalized Linux ser
 - [ ] Calendar integration — Sync TV show air dates and download schedules with a calendar
 - [ ] Scheduled maintenance tasks — Auto-cleanup of old crash data, orphaned files, and stale database entries
 - [ ] Retry failed downloads — Automatic retry logic for failed torrent additions with exponential backoff
-- [ ] Configurable news sources — Add/remove YouTube news sources via the Blazor UI instead of `appsettings.json`
 
 ### Server & Infrastructure
 - [ ] Health check endpoint — `/health` API for external uptime monitoring (e.g., Uptime Kuma)

@@ -18,7 +18,6 @@ public class MediaBoxControlService(
 	DownloadOrganizerService downloadOrganizer,
 	RssFeedMonitorService rssMonitor,
 	TransmissionMonitorService transmissionMonitor,
-	YouTubeDownloadService youtubeDownload,
 	TransmissionClient transmission,
 	MovieWatchlistService watchlist,
 	EpisodeGuideService episodeGuide,
@@ -26,7 +25,6 @@ public class MediaBoxControlService(
 	ITelegramNotifier telegram,
 	MediaDatabase db,
 	MediaBoxSettingsIo settingsIo,
-	IOptionsMonitor<MediaBoxSettings> settings,
 	ILogger<MediaBoxControlService> logger) : MediaBoxControl.MediaBoxControlBase
 {
 	private static RpcException NotYet() =>
@@ -91,99 +89,6 @@ public class MediaBoxControlService(
 		{
 			logger.LogError(ex, "gRPC TransmissionPoll trigger failed");
 			return new RunResult { Ok = false, Message = ex.Message };
-		}
-	}
-
-	/// <summary>
-	/// Mirrors the /youtube (and /downloadyt) Telegram command, which calls the bounded
-	/// manual-download entrypoint (TriggerManualDownloadAsync) -- NOT RunOnceAsync, which is
-	/// the schedule-driven loop body and can block for a long time.
-	/// </summary>
-	public override async Task<RunResult> YouTubeDownload(Empty request, ServerCallContext context)
-	{
-		try
-		{
-			var successCount = await youtubeDownload.TriggerManualDownloadAsync(context.CancellationToken);
-			return successCount switch
-			{
-				-1 => new RunResult { Ok = false, Message = "A YouTube download is already in progress." },
-				-2 => new RunResult { Ok = false, Message = "YouTube downloads are temporarily paused." },
-				-3 => new RunResult { Ok = false, Message = "YouTube downloads are disabled in settings (YouTubeDownloadPaused=true)." },
-				_ => new RunResult { Ok = true, Message = $"YouTube download complete: {successCount} source(s) downloaded." }
-			};
-		}
-		catch (Exception ex)
-		{
-			logger.LogError(ex, "gRPC YouTubeDownload trigger failed");
-			return new RunResult { Ok = false, Message = ex.Message };
-		}
-	}
-
-	/// <summary>Mirrors the /youtubepause (/ytpause) Telegram command. Empty title = pause all.</summary>
-	public override Task<RunResult> YouTubePause(TitleArg request, ServerCallContext context)
-	{
-		try
-		{
-			var arg = request.Title?.Trim() ?? "";
-			if (string.IsNullOrWhiteSpace(arg))
-			{
-				state.YouTubeTemporarilyPaused = true;
-				state.AddActivity("YouTube downloads temporarily paused via Tower");
-				logger.LogInformation("⏸️ YouTube downloads paused via gRPC trigger");
-				return Task.FromResult(new RunResult { Ok = true, Message = "All YouTube downloads paused." });
-			}
-
-			var sources = settings.CurrentValue.NewsSources;
-			var matchedSource = sources.FirstOrDefault(s => s.MatchTitle.Contains(arg, StringComparison.OrdinalIgnoreCase));
-			if (matchedSource is null)
-				return Task.FromResult(new RunResult { Ok = false, Message = $"No source matching \"{arg}\" found." });
-
-			state.PauseSource(matchedSource.MatchTitle);
-			matchedSource.Paused = true;
-			settingsIo.Write(new Dictionary<string, string> { ["NewsSources"] = JsonSerializer.Serialize(sources) });
-			state.AddActivity($"YouTube source paused: {matchedSource.MatchTitle}");
-			logger.LogInformation("⏸️ YouTube source paused via gRPC trigger: {Title}", matchedSource.MatchTitle);
-			return Task.FromResult(new RunResult { Ok = true, Message = $"Paused: {matchedSource.MatchTitle}" });
-		}
-		catch (Exception ex)
-		{
-			logger.LogError(ex, "gRPC YouTubePause trigger failed");
-			return Task.FromResult(new RunResult { Ok = false, Message = ex.Message });
-		}
-	}
-
-	/// <summary>Mirrors the /youtuberesume (/ytresume) Telegram command. Empty title = resume all.</summary>
-	public override Task<RunResult> YouTubeResume(TitleArg request, ServerCallContext context)
-	{
-		try
-		{
-			var arg = request.Title?.Trim() ?? "";
-			if (string.IsNullOrWhiteSpace(arg))
-			{
-				state.YouTubeTemporarilyPaused = false;
-				foreach (var src in settings.CurrentValue.NewsSources)
-					state.ResumeSource(src.MatchTitle);
-				state.AddActivity("YouTube downloads resumed via Tower");
-				logger.LogInformation("▶️ YouTube downloads resumed via gRPC trigger");
-				return Task.FromResult(new RunResult { Ok = true, Message = "All YouTube downloads resumed." });
-			}
-
-			var sources = settings.CurrentValue.NewsSources;
-			var matchedSource = sources.FirstOrDefault(s => s.MatchTitle.Contains(arg, StringComparison.OrdinalIgnoreCase));
-			if (matchedSource is null)
-				return Task.FromResult(new RunResult { Ok = false, Message = $"No source matching \"{arg}\" found." });
-
-			state.ResumeSource(matchedSource.MatchTitle);
-			matchedSource.Paused = false;
-			settingsIo.Write(new Dictionary<string, string> { ["NewsSources"] = JsonSerializer.Serialize(sources) });
-			state.AddActivity($"YouTube source resumed: {matchedSource.MatchTitle}");
-			logger.LogInformation("▶️ YouTube source resumed via gRPC trigger: {Title}", matchedSource.MatchTitle);
-			return Task.FromResult(new RunResult { Ok = true, Message = $"Resumed: {matchedSource.MatchTitle}" });
-		}
-		catch (Exception ex)
-		{
-			logger.LogError(ex, "gRPC YouTubeResume trigger failed");
-			return Task.FromResult(new RunResult { Ok = false, Message = ex.Message });
 		}
 	}
 
@@ -569,31 +474,6 @@ public class MediaBoxControlService(
 		{
 			logger.LogError(ex, "gRPC GetWatchlist query failed");
 			return Task.FromResult(new WatchlistItems());
-		}
-	}
-
-	/// <summary>Mirrors the /youtube listing: configured news sources + their paused state (persistent or temporary).</summary>
-	public override Task<YouTubeSources> GetYouTubeSources(Empty request, ServerCallContext context)
-	{
-		var result = new YouTubeSources();
-		try
-		{
-			foreach (var src in settings.CurrentValue.NewsSources)
-			{
-				var paused = src.Paused || state.IsSourceTemporarilyPaused(src.MatchTitle);
-				result.Items.Add(new YouTubeSource
-				{
-					Title = src.MatchTitle,
-					Url = src.Url,
-					Paused = paused
-				});
-			}
-			return Task.FromResult(result);
-		}
-		catch (Exception ex)
-		{
-			logger.LogError(ex, "gRPC GetYouTubeSources query failed");
-			return Task.FromResult(new YouTubeSources());
 		}
 	}
 

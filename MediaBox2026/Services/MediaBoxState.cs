@@ -20,30 +20,7 @@ public class MediaBoxState
     public int YouTubeCount { get; set; }
     public DateTime? LastMediaScan { get; set; }
     public DateTime? LastRssCheck { get; set; }
-    public DateTime? LastNewsDownload { get; set; }
     public List<string> RecentActivity { get; set; } = [];
-
-    /// <summary>Temporary pause set via Telegram. Resets when the app restarts. Takes priority over the persistent setting.</summary>
-    public bool YouTubeTemporarilyPaused { get; set; } = false;
-
-    /// <summary>Per-source temporary pauses set via Telegram. Keyed by MatchTitle. Resets on restart.</summary>
-    private readonly HashSet<string> _temporarilyPausedSources = new(StringComparer.OrdinalIgnoreCase);
-
-    public bool IsSourceTemporarilyPaused(string matchTitle) => _temporarilyPausedSources.Contains(matchTitle);
-
-    public void PauseSource(string matchTitle)
-    {
-        _temporarilyPausedSources.Add(matchTitle);
-        NotifyChange();
-    }
-
-    public void ResumeSource(string matchTitle)
-    {
-        _temporarilyPausedSources.Remove(matchTitle);
-        NotifyChange();
-    }
-
-    public IReadOnlyCollection<string> TemporarilyPausedSources => _temporarilyPausedSources;
 
     /// <summary>
     /// The inline-keyboard prompts still waiting on an answer (large torrent, quality wait,

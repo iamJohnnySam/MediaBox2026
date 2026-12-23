@@ -18,7 +18,7 @@ public class MediaBoxSettingsIo(
 	/// <summary>
 	/// Returns the editable settings as flat string key/value pairs, mirroring exactly the
 	/// fields Settings.razor binds to (paths, Transmission/Jellyfin URLs, RSS URL, intervals,
-	/// the YouTube pause flag, and the news sources list serialized as JSON).
+	/// and the planned-download window).
 	/// </summary>
 	public Dictionary<string, string> Read()
 	{
@@ -40,10 +40,8 @@ public class MediaBoxSettingsIo(
 			["QualityAutoDownloadHours"] = s.QualityAutoDownloadHours.ToString(),
 			["WatchlistQualityWaitHours"] = s.WatchlistQualityWaitHours.ToString(),
 			["WatchlistQualityAutoDownloadHours"] = s.WatchlistQualityAutoDownloadHours.ToString(),
-			["YouTubeDownloadPaused"] = s.YouTubeDownloadPaused.ToString(),
 			["PlannedDownloadDayOfMonth"] = s.PlannedDownloadDayOfMonth.ToString(),
-			["PlannedDownloadHour"] = s.PlannedDownloadHour.ToString(),
-			["NewsSources"] = JsonSerializer.Serialize(s.NewsSources)
+			["PlannedDownloadHour"] = s.PlannedDownloadHour.ToString()
 		};
 		return values;
 	}
@@ -58,8 +56,7 @@ public class MediaBoxSettingsIo(
 		"TransmissionRpcUrl", "TransmissionUsername", "JellyfinUrl", "RssFeedUrl",
 		"RssFeedCheckMinutes", "TransmissionCheckMinutes", "QualityWaitHours",
 		"QualityAutoDownloadHours", "WatchlistQualityWaitHours", "WatchlistQualityAutoDownloadHours",
-		"YouTubeDownloadPaused", "NewsSources",
-		"PlannedDownloadDayOfMonth", "PlannedDownloadHour"
+				"PlannedDownloadDayOfMonth", "PlannedDownloadHour"
 	};
 
 	/// <summary>
@@ -72,7 +69,7 @@ public class MediaBoxSettingsIo(
 	/// fields it didn't surface), this reads the existing JSON DOM and only overwrites the keys
 	/// present in <paramref name="values"/> that are in <see cref="KnownKeys"/>. Every other key
 	/// already in the file -- including MediaBox keys not in the edited set (DatabasePath,
-	/// CrashDataPath, FallbackRssFeedUrls, YtDlpArchivePath, DownloadOrganizerMinutes,
+	/// CrashDataPath, FallbackRssFeedUrls, DownloadOrganizerMinutes,
 	/// WatchlistCheckHours, MediaScanHours, UseTowerTelegram, TowerGrpcUrl, and the secret
 	/// placeholders TelegramBotToken/AuthPassword/TransmissionPassword/JellyfinApiKey) and every
 	/// non-MediaBox top-level section (Logging, AllowedHosts, ...) -- is copied through verbatim.
@@ -142,7 +139,7 @@ public class MediaBoxSettingsIo(
 					applied.Add(prop.Name);
 					continue;
 				}
-				// Parse failed (e.g. malformed NewsSources JSON) -- keep the existing value rather
+				// Parse failed (e.g. a non-numeric interval) -- keep the existing value rather
 				// than risk wiping data with a bad caller payload.
 			}
 			prop.WriteTo(writer);
@@ -163,7 +160,7 @@ public class MediaBoxSettingsIo(
 	/// <summary>
 	/// Parses a flat string value to the correct JSON type for the given known key and writes
 	/// "key: value". Returns false (writing nothing) if the value can't be parsed for keys with a
-	/// strict expected shape (the int keys and NewsSources) so the caller can keep the prior value
+	/// strict expected shape (the int keys) so the caller can keep the prior value
 	/// instead of overwriting it with a default/empty fallback.
 	/// </summary>
 	private static bool TryWriteKnownValue(Utf8JsonWriter writer, string key, string rawValue)
@@ -191,24 +188,6 @@ public class MediaBoxSettingsIo(
 				if (!int.TryParse(rawValue, out var hour)) return false;
 				writer.WriteNumber(key, Math.Clamp(hour, 0, 23));
 				return true;
-
-			case "YouTubeDownloadPaused":
-				writer.WriteBoolean(key, bool.TryParse(rawValue, out var b) && b);
-				return true;
-
-			case "NewsSources":
-				try
-				{
-					var sources = JsonSerializer.Deserialize<List<NewsSource>>(rawValue);
-					if (sources == null) return false;
-					writer.WritePropertyName(key);
-					JsonSerializer.Serialize(writer, sources);
-					return true;
-				}
-				catch (JsonException)
-				{
-					return false;
-				}
 
 			default:
 				// All remaining known keys are plain strings (paths, URLs, TransmissionUsername).

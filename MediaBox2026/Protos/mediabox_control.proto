@@ -8,9 +8,6 @@ service MediaBoxControl {
   rpc Organize(Empty) returns (RunResult);
   rpc RssCheck(Empty) returns (RunResult);
   rpc TransmissionPoll(Empty) returns (RunResult);
-  rpc YouTubeDownload(Empty) returns (RunResult);
-  rpc YouTubePause(TitleArg) returns (RunResult);
-  rpc YouTubeResume(TitleArg) returns (RunResult);
   rpc ResetQuality(Empty) returns (RunResult);
   rpc ToggleSpeedMode(Empty) returns (RunResult);
   rpc WatchlistCheck(Empty) returns (RunResult);
@@ -19,7 +16,6 @@ service MediaBoxControl {
   rpc GetDownloads(Empty) returns (DownloadList);
   rpc GetLibrary(LibraryQuery) returns (MediaList);
   rpc GetWatchlist(Empty) returns (WatchlistItems);
-  rpc GetYouTubeSources(Empty) returns (YouTubeSources);
   rpc GetSettings(Empty) returns (SettingsMap);
   rpc GetShowEpisodes(ShowQuery) returns (EpisodeGuide);
   rpc SearchEpisodeTorrents(EpisodeTorrentQuery) returns (TorrentOptions);
@@ -60,8 +56,6 @@ message WatchlistItem { string name = 1; string status = 2; string quality = 3; 
 message WatchlistItems { repeated WatchlistItem items = 1; }
 message MovieOption { string title = 1; int32 year = 2; string imdb_code = 3; string poster_url = 4; double rating = 5; }
 message MovieOptions { repeated MovieOption items = 1; string error = 2; }
-message YouTubeSource { string title = 1; string url = 2; bool paused = 3; }
-message YouTubeSources { repeated YouTubeSource items = 1; }
 message SettingsMap { map<string,string> values = 1; }
 
 // Episode guide: aired episodes (TVmaze) diffed against what's on disk.

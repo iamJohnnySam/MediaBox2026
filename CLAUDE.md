@@ -31,7 +31,6 @@ MediaBox2026/                        ← git repo root
     │   ├── TransmissionMonitorService.cs ← torrent status (every 5 min)
     │   ├── DownloadOrganizerService.cs   ← moves completed downloads (every 10 min)
     │   ├── MediaScannerService.cs   ← scans library (every 12 hr)
-    │   ├── YouTubeDownloadService.cs ← yt-dlp news downloads
     │   ├── JellyfinClient.cs        ← triggers Jellyfin library scan
     │   ├── TransmissionClient.cs    ← Transmission RPC wrapper
     │   ├── MediaDatabase.cs         ← SQLite access layer
@@ -111,7 +110,6 @@ Secrets file lives at both `/home/atom/dev/MediaBox2026/MediaBox2026/appsettings
 - `DatabasePath` → `data/mediabox.db` (relative to binary)
 - `TransmissionRpcUrl` → `http://localhost:9091/transmission/rpc`
 - `JellyfinUrl` → `http://localhost:8096`
-- `YtDlpArchivePath` → `/home/atom/.config/ytdl-archive.txt`
 
 ---
 

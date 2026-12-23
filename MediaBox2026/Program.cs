@@ -72,10 +72,6 @@ builder.Services.PostConfigure<MediaBoxSettings>(settings =>
 		if (settings.TransmissionRpcUrl.Contains("localhost") || settings.TransmissionRpcUrl.Contains("127.0.0.1"))
 			settings.TransmissionRpcUrl = "http://192.168.1.30:9091/transmission/rpc";
 
-		if (settings.YtDlpArchivePath.StartsWith("/"))
-			settings.YtDlpArchivePath = Path.Combine(
-				Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "ytdl-archive.txt");
-
 		if (settings.CrashDataPath.StartsWith("/"))
 			settings.CrashDataPath = Path.Combine(
 				Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "MediaBox", "crashes");
@@ -153,11 +149,6 @@ var selfSchedule = builder.Configuration.GetSection("MediaBox").GetValue<bool>("
 builder.Services.AddSingleton<RssFeedMonitorService>();
 if (selfSchedule)
     builder.Services.AddHostedService(sp => sp.GetRequiredService<RssFeedMonitorService>());
-
-// YouTube Download Service
-builder.Services.AddSingleton<YouTubeDownloadService>();
-if (selfSchedule)
-    builder.Services.AddHostedService(sp => sp.GetRequiredService<YouTubeDownloadService>());
 
 // Other background services
 builder.Services.AddSingleton<MediaScannerService>();

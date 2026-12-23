@@ -213,14 +213,10 @@ public class MediaBoxSettings
     /// </summary>
     public List<string> FallbackRssFeedUrls { get; set; } = [];
 
-    public string YtDlpArchivePath { get; set; } = "/home/atom/.config/ytdl-archive.txt";
-
     // Episode guide / manual episode search (EpisodeGuideService). Both keyless.
     // EZTV moves domain regularly (eztvx.to / eztv.re / ...) — that's why it's config, not a const.
     public string TvMazeApiUrl { get; set; } = "https://api.tvmaze.com";
     public string EztvApiUrl { get; set; } = "https://eztvx.to/api/get-torrents";
-
-    public List<NewsSource> NewsSources { get; set; } = [];
 
     public int RssFeedCheckMinutes { get; set; } = 30;
     public int TransmissionCheckMinutes { get; set; } = 5;
@@ -247,7 +243,6 @@ public class MediaBoxSettings
 
     /// <summary>Local hour (0-23) the prompt goes out on that day.</summary>
     public int PlannedDownloadHour { get; set; } = 8;
-    public bool YouTubeDownloadPaused { get; set; } = false;
 
     // Tower gRPC bridge (off by default — MediaBox uses its local bot when false)
     public bool UseTowerTelegram { get; set; } = false;
@@ -257,14 +252,6 @@ public class MediaBoxSettings
     // BackgroundService loops. When false, they're registered as singletons only (no timer
     // loops) and are driven externally via RunOnceAsync (e.g. by Tower over gRPC).
     public bool SelfSchedule { get; set; } = false;
-}
-
-public class NewsSource
-{
-    public string Url { get; set; } = "";
-    public string MatchTitle { get; set; } = "";
-    public string DownloadTime { get; set; } = "19:45";
-    public bool Paused { get; set; } = false;
 }
 
 public class DispatchedEpisode : IEntity
