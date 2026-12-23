@@ -22,7 +22,6 @@ Your MediaBox2026 project has been comprehensively improved with enhanced reliab
 
 ### 3. **Enhanced Reliability**
 - HTTP clients have timeouts (no more hanging forever)
-- Process execution has timeouts (yt-dlp won't hang)
 - Proper cancellation handling (clean shutdowns)
 - Path validation (auto-creates missing directories)
 
@@ -48,7 +47,6 @@ Your MediaBox2026 project has been comprehensively improved with enhanced reliab
 | 📡 | Network | `📡 Checking 3 feed subscriptions` |
 | 📊 | Statistics | `📊 Summary: 9 processed, 3 skipped` |
 | 🔍 | Search | `🔍 Checking 4 watchlist items` |
-| 📥 | Download | `📥 Starting YouTube download` |
 | 📺 | TV Show | `📺 Organized: Show S01E05` |
 | 🎬 | Movie | `🎬 Organized: Movie Name` |
 | ⏸️ | Pause | `⏸️ Paused large torrent` |
@@ -80,7 +78,6 @@ Your MediaBox2026 project has been comprehensively improved with enhanced reliab
 **[CRI] Critical**
 ```
 [CRI] 🚨 Max consecutive failures reached
-[CRI] ❌ yt-dlp is not installed
 ```
 👉 Serious problem, service may stop or delay significantly
 
@@ -171,24 +168,6 @@ grep "Consecutive failures" Logs/$(date +%Y)/$(date +%m)/mediabox-*.log
 - Service resets failure counter after extended delay
 - Service continues trying indefinitely
 
-### Problem: YouTube downloads timing out
-
-**Symptoms:**
-```
-[ERR] ⏱️ yt-dlp process timed out after 30 minutes
-```
-
-**Solutions:**
-1. Check internet speed (might be slow download)
-2. Verify YouTube URL is still valid
-3. Check yt-dlp is up to date: `yt-dlp --update`
-4. Try downloading manually to test
-5. Check disk space
-
-**Configuration:**
-- Default timeout: 30 minutes
-- Configurable in `YouTubeDownloadService.cs` if needed
-
 ### Problem: Files not being organized
 
 **Symptoms:**
@@ -257,7 +236,6 @@ grep "Consecutive failures" Logs/$(date +%Y)/$(date +%m)/mediabox-*.log
 | Transmission Monitor | 0.5-2 seconds | > 5 seconds |
 | Download Organization | 2-10 seconds | > 30 seconds |
 | Watchlist Check | 5-15 seconds | > 30 seconds |
-| YouTube Download | 30 seconds - 10 minutes | > 30 minutes |
 | Media Scan | 10-30 seconds | > 60 seconds |
 
 ### If Operations Are Slow

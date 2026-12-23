@@ -56,7 +56,7 @@ public class MediaBoxSettingsIo(
 		"TransmissionRpcUrl", "TransmissionUsername", "JellyfinUrl", "RssFeedUrl",
 		"RssFeedCheckMinutes", "TransmissionCheckMinutes", "QualityWaitHours",
 		"QualityAutoDownloadHours", "WatchlistQualityWaitHours", "WatchlistQualityAutoDownloadHours",
-				"PlannedDownloadDayOfMonth", "PlannedDownloadHour"
+		"PlannedDownloadDayOfMonth", "PlannedDownloadHour"
 	};
 
 	/// <summary>

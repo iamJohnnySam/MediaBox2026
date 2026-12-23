@@ -1,6 +1,6 @@
 # MediaBox2026
 
-A self-hosted **Blazor Server** media management dashboard built with **.NET 10**. MediaBox2026 automates TV show and movie tracking, torrent management, YouTube downloading, and integrates with Jellyfin and Telegram for a seamless home media server experience.
+A self-hosted **Blazor Server** media management dashboard built with **.NET 10**. MediaBox2026 automates TV show and movie tracking, torrent management, and integrates with Jellyfin and Telegram for a seamless home media server experience.
 
 ## Features
 
