@@ -1,286 +1,205 @@
-# Graph Report - c:\Users\johns\source\repos\MediaBox2026  (2026-06-01)
+# Graph Report - .  (2026-12-24)
 
 ## Corpus Check
-- Corpus is ~41,724 words - fits in a single context window. You may not need a graph.
+- 53 files · ~59,616 words
+- Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 661 nodes · 998 edges · 64 communities (43 shown, 21 thin omitted)
-- Extraction: 94% EXTRACTED · 6% INFERRED · 0% AMBIGUOUS · INFERRED: 61 edges (avg confidence: 0.91)
-- Token cost: 0 input · 0 output
+- 655 nodes · 1331 edges · 33 communities (29 shown, 4 thin omitted)
+- Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 27 edges (avg confidence: 0.86)
+- Token cost: 126,429 input · 0 output
 
 ## Community Hubs (Navigation)
-- [[_COMMUNITY_Mediadatabase Mediaboxsettings Mediacata|Mediadatabase Mediaboxsettings Mediacata]]
-- [[_COMMUNITY_Telegrambotservice Cancellationtoken Tas|Telegrambotservice Cancellationtoken Tas]]
-- [[_COMMUNITY_Telegram Bot Catalog|Telegram Bot Catalog]]
-- [[_COMMUNITY_Crashreporter Inmemorylogger Inmemorylog|Crashreporter Inmemorylogger Inmemorylog]]
-- [[_COMMUNITY_Filenameparser Generatedregex Regex|Filenameparser Generatedregex Regex]]
-- [[_COMMUNITY_Mediabox Appsettings Json|Mediabox Appsettings Json]]
-- [[_COMMUNITY_Dbcollection Mediadatabase Findall|Dbcollection Mediadatabase Findall]]
-- [[_COMMUNITY_Backgroundservice Moviewatchlistservice|Backgroundservice Moviewatchlistservice ]]
-- [[_COMMUNITY_Mediamodels Cs Ientity|Mediamodels Cs Ientity]]
-- [[_COMMUNITY_Mediacatalogservice Scanallasync Fixfold|Mediacatalogservice Scanallasync Fixfold]]
-- [[_COMMUNITY_Telegramauthstore Telegramsubscriber Get|Telegramauthstore Telegramsubscriber Get]]
-- [[_COMMUNITY_Sendrpcasync Transmissionclient Cancella|Sendrpcasync Transmissionclient Cancella]]
-- [[_COMMUNITY_Razor Inmemorylogsink Logentry|Razor Inmemorylogsink Logentry]]
-- [[_COMMUNITY_Watchlist Razor Mediabox2026|Watchlist Razor Mediabox2026]]
-- [[_COMMUNITY_Http Https Profiles|Http Https Profiles]]
-- [[_COMMUNITY_Youtubedownloadservice Executeasync Getn|Youtubedownloadservice Executeasync Getn]]
-- [[_COMMUNITY_Razor Iconfiguration Iwebhostenvironment|Razor Iconfiguration Iwebhostenvironment]]
-- [[_COMMUNITY_Downloads Razor Mediabox2026|Downloads Razor Mediabox2026]]
-- [[_COMMUNITY_Mediaboxstate Notifychange Waitfortelegr|Mediaboxstate Notifychange Waitfortelegr]]
-- [[_COMMUNITY_Movies Razor Mediabox2026|Movies Razor Mediabox2026]]
-- [[_COMMUNITY_Tvshows Razor Mediabox2026|Tvshows Razor Mediabox2026]]
-- [[_COMMUNITY_Imports Razor Mediabox2026|Imports Razor Mediabox2026]]
-- [[_COMMUNITY_Youtube Razor Mediabox2026|Youtube Razor Mediabox2026]]
-- [[_COMMUNITY_Newsrssfeedservice Checksinglefeedasync|Newsrssfeedservice Checksinglefeedasync ]]
-- [[_COMMUNITY_Rssfeedmonitorservice Checkfeedasync Can|Rssfeedmonitorservice Checkfeedasync Can]]
-- [[_COMMUNITY_Trysendinlinekeyboardasync Trysendmessag|Trysendinlinekeyboardasync Trysendmessag]]
-- [[_COMMUNITY_Home Razor Mediabox2026|Home Razor Mediabox2026]]
-- [[_COMMUNITY_Reconnectmodal Razor Retry|Reconnectmodal Razor Retry]]
-- [[_COMMUNITY_Dotnet Ef Tools|Dotnet Ef Tools]]
-- [[_COMMUNITY_Jellyfinclient Triggerlibraryscanasync C|Jellyfinclient Triggerlibraryscanasync C]]
-- [[_COMMUNITY_Mediabox2026 Csproj Net10|Mediabox2026 Csproj Net10]]
-- [[_COMMUNITY_Fallbackcomponentactivator Createinstanc|Fallbackcomponentactivator Createinstanc]]
-- [[_COMMUNITY_Razor Headoutlet Importmap|Razor Headoutlet Importmap]]
-- [[_COMMUNITY_Crashreporter Inmemorylogsink Inmemorylo|Crashreporter Inmemorylogsink Inmemorylo]]
-- [[_COMMUNITY_Loglevel Logging Appsettings|Loglevel Logging Appsettings]]
-- [[_COMMUNITY_Routes Razor Focusonnavigate|Routes Razor Focusonnavigate]]
-- [[_COMMUNITY_Rundiagnostics Diagnosticnewsfeed Iservi|Rundiagnostics Diagnosticnewsfeed Iservi]]
-- [[_COMMUNITY_File Naming Logging|File Naming Logging]]
-- [[_COMMUNITY_Error Razor Pagetitle|Error Razor Pagetitle]]
-- [[_COMMUNITY_Mainlayout Razor Navmenu|Mainlayout Razor Navmenu]]
-- [[_COMMUNITY_Navmenu Razor Navlink|Navmenu Razor Navlink]]
-- [[_COMMUNITY_Restart Mediabox|Restart Mediabox]]
-- [[_COMMUNITY_Development Logging|Development Logging]]
-- [[_COMMUNITY_Mediabox|Mediabox]]
-- [[_COMMUNITY_Diagnostic|Diagnostic]]
-- [[_COMMUNITY_Net Tools|Net Tools]]
-- [[_COMMUNITY_Mediabox2026|Mediabox2026]]
-- [[_COMMUNITY_Bootstrap|Bootstrap]]
-- [[_COMMUNITY_Episodeinfo|Episodeinfo]]
-- [[_COMMUNITY_Telegramsession|Telegramsession]]
-- [[_COMMUNITY_Torrentinfo|Torrentinfo]]
-- [[_COMMUNITY_Pendinglargetorrent|Pendinglargetorrent]]
-- [[_COMMUNITY_Largetorrentstatus|Largetorrentstatus]]
-- [[_COMMUNITY_Inlinebutton|Inlinebutton]]
-- [[_COMMUNITY_Fallbackcomponentactivator|Fallbackcomponentactivator]]
-- [[_COMMUNITY_Jellyfin|Jellyfin]]
-- [[_COMMUNITY_Crash Reporter|Crash Reporter]]
-- [[_COMMUNITY_Parsed|Parsed]]
-- [[_COMMUNITY_Pending Status|Pending Status]]
-- [[_COMMUNITY_Stylized Swirl|Stylized Swirl]]
+- [[_COMMUNITY_gRPC Control Service|gRPC Control Service]]
+- [[_COMMUNITY_Audit & Improvement Docs|Audit & Improvement Docs]]
+- [[_COMMUNITY_Telegram Bot Service|Telegram Bot Service]]
+- [[_COMMUNITY_File Name Parser|File Name Parser]]
+- [[_COMMUNITY_Media Catalog Scanner|Media Catalog Scanner]]
+- [[_COMMUNITY_Crash Reporter & Logging|Crash Reporter & Logging]]
+- [[_COMMUNITY_Transmission & Jellyfin Clients|Transmission & Jellyfin Clients]]
+- [[_COMMUNITY_Episode Guide|Episode Guide]]
+- [[_COMMUNITY_Media Models & Dev Guide|Media Models & Dev Guide]]
+- [[_COMMUNITY_LiteDB Media Database|LiteDB Media Database]]
+- [[_COMMUNITY_Tower Telegram Notifier|Tower Telegram Notifier]]
+- [[_COMMUNITY_Download Organizer|Download Organizer]]
+- [[_COMMUNITY_Transmission Monitor|Transmission Monitor]]
+- [[_COMMUNITY_Telegram Auth Store|Telegram Auth Store]]
+- [[_COMMUNITY_Movie Watchlist|Movie Watchlist]]
+- [[_COMMUNITY_Launch Settings|Launch Settings]]
+- [[_COMMUNITY_Duplicate Episode Pruner|Duplicate Episode Pruner]]
+- [[_COMMUNITY_RSS Feed Monitor|RSS Feed Monitor]]
+- [[_COMMUNITY_Project & Packages|Project & Packages]]
+- [[_COMMUNITY_Tower Update Consumer|Tower Update Consumer]]
+- [[_COMMUNITY_Telegram Safe Send Helpers|Telegram Safe Send Helpers]]
+- [[_COMMUNITY_Settings File IO|Settings File IO]]
+- [[_COMMUNITY_Telegram Dispatcher Interface|Telegram Dispatcher Interface]]
+- [[_COMMUNITY_RSS & Quality Docs|RSS & Quality Docs]]
+- [[_COMMUNITY_Logging Docs|Logging Docs]]
+- [[_COMMUNITY_Deploy Script|Deploy Script]]
+- [[_COMMUNITY_Download Organizer Doc|Download Organizer Doc]]
+- [[_COMMUNITY_Media Scanner Doc|Media Scanner Doc]]
+- [[_COMMUNITY_Watchlist Doc|Watchlist Doc]]
 
 ## God Nodes (most connected - your core abstractions)
-1. `TelegramBotService` - 31 edges
-2. `CancellationToken` - 27 edges
-3. `Task` - 27 edges
-4. `MediaBox` - 26 edges
-5. `FileNameParser` - 26 edges
-6. `MediaDatabase` - 21 edges
-7. `Telegram Bot Service` - 19 edges
-8. `MediaCatalogService` - 18 edges
-9. `TelegramAuthStore` - 18 edges
-10. `MediaBoxSettings` - 15 edges
+1. `TelegramBotService` - 39 edges
+2. `FileNameParser` - 38 edges
+3. `MediaBoxControlService` - 35 edges
+4. `MediaCatalogService` - 31 edges
+5. `Task` - 29 edges
+6. `ServerCallContext` - 27 edges
+7. `CancellationToken` - 27 edges
+8. `Task` - 27 edges
+9. `MediaBox2026 README` - 24 edges
+10. `MediaBox2026 Project Audit` - 23 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `Media Catalog Service` --shares_data_with--> `Movie`  [INFERRED]
-  README.md → MediaBox2026/Models/MediaModels.cs
-- `Reset Quality Notifications` --rationale_for--> `Telegram Bot Service`  [INFERRED]
-  RESET_QUALITY_FEATURE.md → MediaBox2026/Services/TelegramBotService.cs
-- `Telegram Authentication Flow` --rationale_for--> `Telegram Bot Service`  [INFERRED]
-  README.md → MediaBox2026/Services/TelegramBotService.cs
-- `Media Catalog Service` --shares_data_with--> `TV Show`  [INFERRED]
-  README.md → MediaBox2026/Models/MediaModels.cs
-- `Media Catalog Service` --shares_data_with--> `YouTube Video`  [INFERRED]
-  README.md → MediaBox2026/Models/MediaModels.cs
+- `Rolling Log Files (Logs/YYYY/MM/mediabox-*.log)` --semantically_similar_to--> `InMemoryLoggerProvider`  [INFERRED] [semantically similar]
+  QUICK_START_GUIDE.md → MediaBox2026/Services/InMemoryLogProvider.cs
+- `NewsRssFeedService (RSS/Atom news to Telegram)` --semantically_similar_to--> `RssFeedMonitorService`  [INFERRED] [semantically similar]
+  IMPLEMENTATION_SUMMARY.md → MediaBox2026/Services/RssFeedMonitorService.cs
+- `Telegram Single-Chat Password Authentication` --conceptually_related_to--> `TelegramAuthStore`  [INFERRED]
+  README.md → MediaBox2026/Services/TelegramAuthStore.cs
+- `/subscribe and /feeds Telegram Commands` --conceptually_related_to--> `TelegramBotService`  [INFERRED]
+  RSS_NEWS_TROUBLESHOOTING.md → MediaBox2026/Services/TelegramBotService.cs
+- `Automated Telegram Notifications` --conceptually_related_to--> `DownloadOrganizerService`  [INFERRED]
+  README.md → MediaBox2026/Services/DownloadOrganizerService.cs
 
 ## Import Cycles
 - None detected.
 
 ## Hyperedges (group relationships)
-- **Stateful Media Pages** — settings_page, tvshows_page, watchlist_page, youtube_page, mediaboxstate [INFERRED 0.85]
-- **Persistence Layer** — mediadatabase, tvshow, movie, youtubevideo, watchlistitem, pendingdownload, processedrssitem, dispatchedepisode, rssfeedsubscription, processedfeeditem, notifiedduplicate, telegramsubscriber, telegramadmin [INFERRED 0.95]
-- **RSS Automation Flow** — newsrssfeedservice, rssfeedmonitorservice, mediacatalogservice, pendingdownload, processedfeeditem, processedrssitem, dispatchedepisode [INFERRED 0.85]
-- **SQLite Entity Collections** — media_database, tv_show, movie, youtube_video, watchlist_item, pending_download, processed_rss_item, dispatched_episode, pending_large_torrent, rss_feed_subscription, processed_feed_item, telegram_subscriber, telegram_admin [INFERRED 0.95]
 - **Self-Healing Service Pattern** — transmission_monitor_service, youtube_download_service, media_scanner_service, download_organizer_service, movie_watchlist_service, news_rss_feed_service [INFERRED 0.85]
+- **Episode guide reads/writes DispatchedEpisodes tombstones shared with RSS monitor** — claude_episode_guide, claude_episode_tombstones, models_mediamodels_dispatchedepisode, services_rssfeedmonitorservice_rssfeedmonitorservice, services_filenameparser_filenameparser_fuzzymatch, claude_season_wide_controls [INFERRED 0.85]
+- **Phase 1 background services sharing the failure-tracking loop template** — services_transmissionmonitorservice_transmissionmonitorservice, services_downloadorganizerservice_downloadorganizerservice, services_moviewatchlistservice_moviewatchlistservice, services_mediascannerservice_mediascannerservice, project_completion_summary_youtubedownloadservice, implementation_summary_newsrssfeedservice, project_audit_and_improvements_background_service_template [EXTRACTED 1.00]
+- **News RSS subscription, dedup and diagnostics pipeline** — implementation_summary_newsrssfeedservice, implementation_summary_rss_feed_subscription, implementation_summary_processed_feed_item, implementation_summary_checkfeeds_command, rss_news_troubleshooting_subscribe_commands [EXTRACTED 1.00]
 
-## Communities (64 total, 21 thin omitted)
+## Communities (33 total, 4 thin omitted)
 
-### Community 0 - "Mediadatabase Mediaboxsettings Mediacata"
-Cohesion: 0.10
-Nodes (38): DbCollection, DispatchedEpisode, DownloadOrganizerService, FileNameParser, JellyfinClient, CancellationToken, int, ParsedMediaInfo (+30 more)
+### Community 0 - "gRPC Control Service"
+Cohesion: 0.08
+Nodes (32): AddEpisodeTorrentArg, DownloadList, Empty, EpisodeGuide, EpisodeIgnoreArg, EpisodeTorrentQuery, LibraryQuery, CancellationToken (+24 more)
 
-### Community 1 - "Telegrambotservice Cancellationtoken Tas"
-Cohesion: 0.13
-Nodes (17): ConcurrentDictionary, HttpClient, long, CancellationToken, InlineButton, int, JsonElement, JsonSerializerOptions (+9 more)
-
-### Community 2 - "Telegram Bot Catalog"
-Cohesion: 0.10
-Nodes (38): Better Observability, Dispatched Episode, Download Organizer Service, Enhanced Reliability, File Name Parser, Inline Button, Large Torrent Status, MediaBox Settings (+30 more)
-
-### Community 3 - "Crashreporter Inmemorylogger Inmemorylog"
-Cohesion: 0.07
-Nodes (22): bool, ConcurrentQueue, EventId, ILoggerProvider, IReadOnlyList, Exception, InMemoryLogSink, IOptionsMonitor (+14 more)
-
-### Community 4 - "Filenameparser Generatedregex Regex"
-Cohesion: 0.14
-Nodes (9): GeneratedRegex, HashSet, ParsedMediaInfo, string, YearFormat, Name, Regex, FileNameParser (+1 more)
-
-### Community 5 - "Mediabox Appsettings Json"
+### Community 1 - "Audit & Improvement Docs"
 Cohesion: 0.06
-Nodes (31): AllowedHosts, Logging, LogLevel, Default, Microsoft.AspNetCore, MediaBox, AuthPassword, CrashDataPath (+23 more)
+Nodes (40): SQLite WAL + PRAGMA integrity_check at Startup, Emoji-indexed Logging Convention, /health Endpoint, Startup Configuration Validation, Code Improvements Summary, Telegram API Retry with Backoff (429-aware), /checkfeeds and /checknews Telegram Commands, DiagnosticNewsFeed Utility (+32 more)
 
-### Community 6 - "Dbcollection Mediadatabase Findall"
-Cohesion: 0.13
-Nodes (15): Entity, Expression, Id, IEnumerable, K, Func, ILogger, JsonSerializerOptions (+7 more)
+### Community 2 - "Telegram Bot Service"
+Cohesion: 0.12
+Nodes (18): HttpClient, long, CancellationToken, ConcurrentDictionary, InlineButton, int, JsonElement, JsonSerializerOptions (+10 more)
 
-### Community 7 - "Backgroundservice Moviewatchlistservice "
+### Community 3 - "File Name Parser"
 Cohesion: 0.11
-Nodes (17): BackgroundService, CancellationToken, int, Task, CancellationToken, DateTime, int, Task (+9 more)
+Nodes (12): <=720p Quality Acceptance Rule, Tombstone ShowName Fuzzy Matching (>=0.5), GeneratedRegex, HashSet, int, ParsedMediaInfo, string, YearFormat (+4 more)
 
-### Community 8 - "Mediamodels Cs Ientity"
-Cohesion: 0.14
-Nodes (22): DispatchedEpisode, EpisodeInfo, IEntity, InlineButton, LogEntry, MediaBoxSettings, Movie, NewsSource (+14 more)
+### Community 4 - "Media Catalog Scanner"
+Cohesion: 0.09
+Nodes (18): double, FileName, Gone, Key, CancellationToken, Dictionary, Episode, HashSet (+10 more)
 
-### Community 9 - "Mediacatalogservice Scanallasync Fixfold"
+### Community 5 - "Crash Reporter & Logging"
+Cohesion: 0.06
+Nodes (25): ConcurrentQueue, EventId, ILoggerProvider, InMemoryLogSink, IReadOnlyList, LogLevel, bool, Exception (+17 more)
+
+### Community 6 - "Transmission & Jellyfin Clients"
+Cohesion: 0.10
+Nodes (24): JsonObject, MIT License (unfilled template placeholders), CancellationToken, DateTime, int, Task, TimeSpan, bool (+16 more)
+
+### Community 7 - "Episode Guide"
+Cohesion: 0.12
+Nodes (21): Choices, EztvTorrent, Items, CancellationToken, ConcurrentDictionary, Episode, Error, HashSet (+13 more)
+
+### Community 8 - "Media Models & Dev Guide"
+Cohesion: 0.09
+Nodes (32): deploy.sh Publish-Copy-Restart Workflow, Episode Guide (Aired vs On Disk), DispatchedEpisodes Tombstones, EZTV Torrent API, EZTV Domain Drift (fix via EztvApiUrl), Graphify Knowledge Graph (graphify-out), MediaBox2026 CLAUDE.md Dev Guide, mediabox.service systemd Unit (+24 more)
+
+### Community 9 - "LiteDB Media Database"
+Cohesion: 0.12
+Nodes (17): Entity, Expression, Id, K, Func, IEnumerable, ILogger, JsonSerializerOptions (+9 more)
+
+### Community 10 - "Tower Telegram Notifier"
+Cohesion: 0.19
+Nodes (15): ButtonRow, GrpcChannel, ITelegramNotifier, CancellationToken, IEnumerable, ILogger, InlineButton, IOptionsMonitor (+7 more)
+
+### Community 11 - "Download Organizer"
+Cohesion: 0.24
+Nodes (10): Dir, IsTv, CancellationToken, IEnumerable, int, ParsedMediaInfo, SemaphoreSlim, Task (+2 more)
+
+### Community 12 - "Transmission Monitor"
 Cohesion: 0.17
-Nodes (7): CancellationToken, Movie, SemaphoreSlim, Task, TvShow, YearFormat, MediaCatalogService
+Nodes (12): CancellationToken, DateTime, HashSet, IEnumerable, int, List, Movie, Task (+4 more)
 
-### Community 10 - "Telegramauthstore Telegramsubscriber Get"
+### Community 13 - "Telegram Auth Store"
 Cohesion: 0.11
-Nodes (7): ILogger, IOptionsMonitor, List, MediaDatabase, object, TelegramAuthStore, TelegramSubscriber
+Nodes (7): ILogger, IOptionsMonitor, List, object, MediaDatabase, TelegramAuthStore, TelegramSubscriber
 
-### Community 11 - "Sendrpcasync Transmissionclient Cancella"
-Cohesion: 0.27
-Nodes (8): JsonObject, CancellationToken, JsonElement, List, string, Task, TorrentInfo, TransmissionClient
+### Community 14 - "Movie Watchlist"
+Cohesion: 0.20
+Nodes (12): CancellationToken, DateTime, int, Task, TaskCompletionSource, WatchlistItem, YTS Rate Limit (1 call/second), Interactive /movie Search Session (+4 more)
 
-### Community 12 - "Razor Inmemorylogsink Logentry"
-Cohesion: 0.12
-Nodes (15): InMemoryLogSink, LogEntry, LogLevel, MediaBox2026.Models, MediaBox2026.Services, PageTitle, Microsoft.Extensions.Logging, ApplyFilter (+7 more)
-
-### Community 13 - "Watchlist Razor Mediabox2026"
-Cohesion: 0.12
-Nodes (15): MediaBox2026.Models, MediaBox2026.Services, MediaBoxState, MediaDatabase, PageTitle, WatchlistItem, AddMovie, Dispose (+7 more)
-
-### Community 14 - "Http Https Profiles"
+### Community 15 - "Launch Settings"
 Cohesion: 0.13
 Nodes (15): ASPNETCORE_ENVIRONMENT, applicationUrl, commandName, dotnetRunMessages, environmentVariables, launchBrowser, applicationUrl, commandName (+7 more)
 
-### Community 15 - "Youtubedownloadservice Executeasync Getn"
-Cohesion: 0.23
-Nodes (10): Delay, CancellationToken, int, List, NewsSource, SemaphoreSlim, Task, TimeSpan (+2 more)
+### Community 16 - "Duplicate Episode Pruner"
+Cohesion: 0.20
+Nodes (15): describe(), main(), md5(), parse(), probe(), quality_key(), Real stream facts, or None if ffprobe cannot read the file., Higher is better. Picture height first -- more resolution is the thing being ask (+7 more)
 
-### Community 16 - "Razor Iconfiguration Iwebhostenvironment"
-Cohesion: 0.14
-Nodes (13): IConfiguration, IWebHostEnvironment, MediaBox2026.Models, MediaBox2026.Services, MediaBoxState, NewsSource, PageTitle, OnInitialized (+5 more)
+### Community 17 - "RSS Feed Monitor"
+Cohesion: 0.41
+Nodes (4): CancellationToken, Task, PendingDownload, RssFeedMonitorService
 
-### Community 17 - "Downloads Razor Mediabox2026"
-Cohesion: 0.15
-Nodes (12): MediaBox2026.Models, MediaBox2026.Services, MediaBoxState, PageTitle, TorrentInfo, Dispose, FormatSize, OnInitializedAsync (+4 more)
-
-### Community 18 - "Mediaboxstate Notifychange Waitfortelegr"
-Cohesion: 0.19
-Nodes (5): CancellationToken, HashSet, Task, TaskCompletionSource, MediaBoxState
-
-### Community 19 - "Movies Razor Mediabox2026"
+### Community 18 - "Project & Packages"
 Cohesion: 0.17
-Nodes (11): MediaBox2026.Models, MediaBox2026.Services, MediaBoxState, MediaDatabase, Movie, PageTitle, Dispose, LoadData (+3 more)
+Nodes (10): net10.0, Google.Protobuf (3.35.1), Grpc.AspNetCore (2.80.0), Grpc.Net.Client (2.80.0), Grpc.Tools (2.81.1), Microsoft.Data.Sqlite (10.0.10), Serilog.AspNetCore (10.0.0), Serilog.Sinks.File (7.0.0) (+2 more)
 
-### Community 20 - "Tvshows Razor Mediabox2026"
-Cohesion: 0.17
-Nodes (11): MediaBox2026.Models, MediaBox2026.Services, MediaBoxState, MediaDatabase, PageTitle, TvShow, Dispose, LoadData (+3 more)
+### Community 19 - "Tower Update Consumer"
+Cohesion: 0.31
+Nodes (7): BackgroundService, CancellationToken, Task, TimeSpan, TowerTelegramClient, TowerUpdateConsumer, Update
 
-### Community 21 - "Imports Razor Mediabox2026"
-Cohesion: 0.18
-Nodes (10): MediaBox2026, MediaBox2026.Components, MediaBox2026.Components.Layout, Microsoft.AspNetCore.Components.Forms, Microsoft.AspNetCore.Components.Routing, Microsoft.AspNetCore.Components.Web, Microsoft.AspNetCore.Components.Web.Virtualization, Microsoft.JSInterop (+2 more)
-
-### Community 22 - "Youtube Razor Mediabox2026"
-Cohesion: 0.18
-Nodes (10): MediaBox2026.Models, MediaBox2026.Services, MediaBoxState, MediaDatabase, PageTitle, Dispose, LoadData, OnInitialized (+2 more)
-
-### Community 23 - "Newsrssfeedservice Checksinglefeedasync "
-Cohesion: 0.35
-Nodes (4): CancellationToken, int, Task, NewsRssFeedService
-
-### Community 24 - "Rssfeedmonitorservice Checkfeedasync Can"
-Cohesion: 0.51
-Nodes (3): CancellationToken, Task, RssFeedMonitorService
-
-### Community 25 - "Trysendinlinekeyboardasync Trysendmessag"
-Cohesion: 0.29
-Nodes (7): CancellationToken, ILogger, InlineButton, ITelegramNotifier, List, Task, TelegramExtensions
-
-### Community 26 - "Home Razor Mediabox2026"
-Cohesion: 0.22
-Nodes (8): MediaBox2026.Models, MediaBox2026.Services, MediaBoxState, MediaDatabase, PageTitle, Dispose, OnInitialized, OnStateChanged
-
-### Community 27 - "Reconnectmodal Razor Retry"
-Cohesion: 0.29
-Nodes (5): reconnectModal, resumeButton, retry(), retryButton, retryWhenDocumentBecomesVisible()
-
-### Community 28 - "Dotnet Ef Tools"
+### Community 20 - "Telegram Safe Send Helpers"
 Cohesion: 0.25
-Nodes (7): commands, rollForward, version, isRoot, tools, dotnet-ef, version
+Nodes (8): TrySendMessageAsync / TrySendInlineKeyboardAsync Safe Wrappers, CancellationToken, ILogger, InlineButton, ITelegramNotifier, List, Task, TelegramExtensions
 
-### Community 29 - "Jellyfinclient Triggerlibraryscanasync C"
-Cohesion: 0.25
-Nodes (6): CancellationToken, DateTime, int, Task, TimeSpan, JellyfinClient
+### Community 21 - "Settings File IO"
+Cohesion: 0.31
+Nodes (5): Dictionary, HashSet, JsonElement, MediaBoxSettingsIo, Utf8JsonWriter
 
-### Community 30 - "Mediabox2026 Csproj Net10"
-Cohesion: 0.33
-Nodes (5): net10.0, Microsoft.Data.Sqlite (10.0.5), Serilog.AspNetCore (10.0.0), Serilog.Sinks.File (7.0.0), Microsoft.NET.Sdk.Web
+### Community 22 - "Telegram Dispatcher Interface"
+Cohesion: 0.47
+Nodes (3): CancellationToken, Task, ITelegramDispatcher
 
-### Community 31 - "Fallbackcomponentactivator Createinstanc"
-Cohesion: 0.33
-Nodes (4): IComponent, IComponentActivator, FallbackComponentActivator, Type
-
-### Community 32 - "Razor Headoutlet Importmap"
-Cohesion: 0.33
-Nodes (5): HeadOutlet, ImportMap, ReconnectModal, ResourcePreloader, Routes
-
-### Community 33 - "Crashreporter Inmemorylogsink Inmemorylo"
+### Community 23 - "RSS & Quality Docs"
 Cohesion: 0.50
-Nodes (5): CrashReporter, InMemoryLogger, InMemoryLoggerProvider, InMemoryLogSink, LogEntry
+Nodes (4): News RSS Feed Service, Reset Quality Notifications, RSS Feed Monitor Service, RSS News Feed Feature
 
-### Community 34 - "Loglevel Logging Appsettings"
-Cohesion: 0.40
-Nodes (4): Logging, LogLevel, Default, Microsoft.AspNetCore
+### Community 24 - "Logging Docs"
+Cohesion: 0.67
+Nodes (3): Instance-Based Logging, Log File Naming Scheme, Logging Configuration
 
-### Community 35 - "Routes Razor Focusonnavigate"
-Cohesion: 0.40
-Nodes (4): FocusOnNavigate, Found, Router, RouteView
-
-### Community 36 - "Rundiagnostics Diagnosticnewsfeed Iservi"
-Cohesion: 0.40
-Nodes (3): IServiceProvider, Task, DiagnosticNewsFeed
-
-### Community 37 - "File Naming Logging"
-Cohesion: 0.50
-Nodes (4): In-Memory Log Sink, Instance-Based Logging, Log File Naming Scheme, Logging Configuration
-
-### Community 38 - "Error Razor Pagetitle"
-Cohesion: 0.50
-Nodes (3): PageTitle, OnInitialized, System.Diagnostics
+## Ambiguous Edges - Review These
+- `.WaitForTelegramReadyAsync()` → `NewsRssFeedService (RSS/Atom news to Telegram)`  [AMBIGUOUS]
+  IMPLEMENTATION_SUMMARY.md · relation: calls
+- `MediaBox2026 README` → `MIT License (unfilled template placeholders)`  [AMBIGUOUS]
+  LICENSE.txt · relation: conceptually_related_to
 
 ## Knowledge Gaps
-- **293 isolated node(s):** `Default`, `Microsoft.AspNetCore`, `Default`, `Microsoft.AspNetCore`, `AllowedHosts` (+288 more)
+- **160 isolated node(s):** `net10.0`, `Google.Protobuf (3.35.1)`, `Grpc.AspNetCore (2.80.0)`, `Grpc.Net.Client (2.80.0)`, `Grpc.Tools (2.81.1)` (+155 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **21 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **4 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `MediaBoxSettings` connect `Mediadatabase Mediaboxsettings Mediacata` to `Crashreporter Inmemorylogsink Inmemorylo`?**
-  _High betweenness centrality (0.051) - this node is a cross-community bridge._
-- **Why does `DownloadOrganizerService` connect `Mediadatabase Mediaboxsettings Mediacata` to `Backgroundservice Moviewatchlistservice `?**
-  _High betweenness centrality (0.049) - this node is a cross-community bridge._
-- **Why does `TelegramBotService` connect `Telegrambotservice Cancellationtoken Tas` to `Backgroundservice Moviewatchlistservice `?**
-  _High betweenness centrality (0.045) - this node is a cross-community bridge._
-- **What connects `Default`, `Microsoft.AspNetCore`, `Default` to the rest of the system?**
-  _294 weakly-connected nodes found - possible documentation gaps or missing edges._
-- **Should `Mediadatabase Mediaboxsettings Mediacata` be split into smaller, more focused modules?**
-  _Cohesion score 0.10283687943262411 - nodes in this community are weakly interconnected._
-- **Should `Telegrambotservice Cancellationtoken Tas` be split into smaller, more focused modules?**
-  _Cohesion score 0.1276595744680851 - nodes in this community are weakly interconnected._
-- **Should `Telegram Bot Catalog` be split into smaller, more focused modules?**
-  _Cohesion score 0.09815078236130868 - nodes in this community are weakly interconnected._
+- **What is the exact relationship between `.WaitForTelegramReadyAsync()` and `NewsRssFeedService (RSS/Atom news to Telegram)`?**
+  _Edge tagged AMBIGUOUS (relation: calls) - confidence is low._
+- **What is the exact relationship between `MediaBox2026 README` and `MIT License (unfilled template placeholders)`?**
+  _Edge tagged AMBIGUOUS (relation: conceptually_related_to) - confidence is low._
+- **Why does `MediaBox2026 README` connect `Transmission & Jellyfin Clients` to `Audit & Improvement Docs`, `Telegram Bot Service`, `File Name Parser`, `Media Catalog Scanner`, `Crash Reporter & Logging`, `LiteDB Media Database`, `Download Organizer`, `Transmission Monitor`, `Movie Watchlist`, `RSS Feed Monitor`?**
+  _High betweenness centrality (0.280) - this node is a cross-community bridge._
+- **Why does `MediaBox2026 Project Audit` connect `Audit & Improvement Docs` to `Telegram Bot Service`, `Media Catalog Scanner`, `Transmission & Jellyfin Clients`, `Media Models & Dev Guide`, `LiteDB Media Database`, `Download Organizer`, `Transmission Monitor`, `Movie Watchlist`, `RSS Feed Monitor`?**
+  _High betweenness centrality (0.153) - this node is a cross-community bridge._
+- **Why does `MediaCatalogService` connect `Media Catalog Scanner` to `Media Models & Dev Guide`, `Audit & Improvement Docs`, `Transmission & Jellyfin Clients`?**
+  _High betweenness centrality (0.147) - this node is a cross-community bridge._
+- **Are the 2 inferred relationships involving `TelegramBotService` (e.g. with `Telegram Bot Commands (/status, /downloads, /watchlist, /movie, /add, /remove, /scan)` and `/subscribe and /feeds Telegram Commands`) actually correct?**
+  _`TelegramBotService` has 2 INFERRED edges - model-reasoned connections that need verification._
+- **What connects `net10.0`, `Google.Protobuf (3.35.1)`, `Grpc.AspNetCore (2.80.0)` to the rest of the system?**
+  _171 weakly-connected nodes found - possible documentation gaps or missing edges._
