@@ -286,4 +286,20 @@ var scrubs26 = new MediaBox2026.Models.TvShow { Name = "Scrubs", Year = 2026 };
 Debug.Assert(MediaCatalogService.PickByYear([scrubs01, scrubs26], 2026) == scrubs26);
 var p = FileNameParser.Parse("Scrubs 2026 S02E09 480p x264-mSD EZTV");
 Debug.Assert(p.CleanName == "Scrubs" && p.Year == 2026 && p.Season == 2);
+
+// FuzzyMatch gives every whole-word subset 0.9, so "Friends" (10 seasons) tied the real show for a
+// Spidey release and HasEpisode said Friends' S05E03 meant Spidey's was held. Words in common break it.
+var friends = new MediaBox2026.Models.TvShow { Name = "Friends", Year = 1994, LatestSeason = 10 };
+var spidey = new MediaBox2026.Models.TvShow { Name = "Marvels Spidey And His Amazing Friends", Year = 2021, LatestSeason = 4 };
+Debug.Assert(MediaCatalogService.RankForEpisode([friends, spidey], "Spidey And His Amazing Friends").First() == spidey);
+Debug.Assert(MediaCatalogService.RankForFiling([friends, spidey], "Spidey And His Amazing Friends", _ => true).First() == spidey);
+Debug.Assert(MediaCatalogService.RankForEpisode([friends, spidey], "Friends").First() == friends);
+// an exact name still beats a longer one, and the year/season tie-break between same-name rows stays
+var scrubsNoYear = new MediaBox2026.Models.TvShow { Name = "Scrubs", Year = null, LatestSeason = 1 };
+Debug.Assert(MediaCatalogService.RankForEpisode([scrubsNoYear, scrubs01], "Scrubs").First() == scrubs01);
+var lasso = new MediaBox2026.Models.TvShow { Name = "Ted Lasso", Year = 2020, LatestSeason = 3 };
+var ted = new MediaBox2026.Models.TvShow { Name = "Ted", Year = 2024, LatestSeason = 2 };
+Debug.Assert(MediaCatalogService.RankForEpisode([lasso, ted], "Ted").First() == ted);
+// filing: a folder that still exists wins over a better-named ghost row
+Debug.Assert(MediaCatalogService.RankForFiling([friends, spidey], "Friends", s => s != friends).First() == spidey);
 Console.WriteLine("ok");

@@ -270,6 +270,18 @@ public static partial class FileNameParser
     }
 
     /// <summary>
+    /// Share of words in common (Jaccard). Breaks FuzzyMatch's 0.9 subset ties: for "Spidey And His
+    /// Amazing Friends", "Marvels Spidey And His Amazing Friends" shares 5 of 6 words, "Friends" 1 of 5.
+    /// </summary>
+    public static double WordOverlap(string a, string b)
+    {
+        var setA = Tokenize(a);
+        var setB = Tokenize(b);
+        var union = setA.Union(setB).Count();
+        return union == 0 ? 0 : (double)setA.Intersect(setB).Count() / union;
+    }
+
+    /// <summary>
     /// The words of the episode title(s) a release names — the text between the SxxExx tag and
     /// the quality tag. Which of them actually carry identity is decided by the caller against
     /// the rest of the show (see MediaCatalogService), not by a word list here: "pups" and

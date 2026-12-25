@@ -610,12 +610,33 @@ public class MediaCatalogService(
     /// <summary>Same-show lookup used by the episode checks: fuzzy on name, year preferred.</summary>
     private TvShow? MatchShowForEpisode(string showName, int? year)
     {
-        var ranked = db.TvShows.FindAll()
-            .Where(s => FileNameParser.FuzzyMatch(s.Name, showName) >= 0.5)
-            .OrderByDescending(s => s.Year.HasValue ? 1 : 0)
-            .ThenByDescending(s => s.LatestSeason);
-        return PickByYear(ranked, year);
+        return PickByYear(RankForEpisode(db.TvShows.FindAll(), showName), year);
     }
+
+    /// <summary>
+    /// Same-show rows, best name first. Name before seasons: ranking on LatestSeason alone let
+    /// "Friends" (10 seasons, a 0.9 subset match) answer for "Spidey And His Amazing Friends", so its
+    /// S05E03 read as Spidey's and the RSS monitor skipped the real one. Year and seasons only
+    /// separate rows that name the show equally well.
+    /// </summary>
+    public static IEnumerable<TvShow> RankForEpisode(IEnumerable<TvShow> shows, string name) =>
+        shows
+            .Select(s => (Show: s, Score: FileNameParser.FuzzyMatch(s.Name, name)))
+            .Where(x => x.Score >= 0.5)
+            .OrderByDescending(x => x.Score)
+            .ThenByDescending(x => FileNameParser.WordOverlap(x.Show.Name, name))
+            .ThenByDescending(x => x.Show.Year.HasValue ? 1 : 0)
+            .ThenByDescending(x => x.Show.LatestSeason)
+            .Select(x => x.Show);
+
+    public static IEnumerable<TvShow> RankForFiling(IEnumerable<TvShow> shows, string name, Func<TvShow, bool> folderExists) =>
+        shows
+            .Select(s => (Show: s, Score: FileNameParser.FuzzyMatch(s.Name, name)))
+            .Where(x => x.Score >= 0.5)
+            .OrderByDescending(x => folderExists(x.Show))
+            .ThenByDescending(x => x.Score)
+            .ThenByDescending(x => FileNameParser.WordOverlap(x.Show.Name, name))
+            .Select(x => x.Show);
 
     /// <summary>Token overlap at or above this reads as the same episode content.</summary>
     private const double TitleDuplicateThreshold = 0.85;
@@ -738,19 +759,10 @@ public class MediaCatalogService(
 
     public TvShow? FindTvShow(string name, int? year = null)
     {
-        var shows = db.TvShows.FindAll().ToList();
-
         // A row whose folder is gone is deliberately kept (see TombstoneRemovedEpisodes), so a
         // renamed/merged show can tie on score with its own ghost. The caller writes files to
         // FolderPath — rank the folder that still exists first, or the organizer recreates the ghost.
-        var candidates = shows
-            .Select(s => (Show: s, Score: FileNameParser.FuzzyMatch(s.Name, name)))
-            .Where(x => x.Score >= 0.5)
-            .OrderByDescending(x => Directory.Exists(x.Show.FolderPath))
-            .ThenByDescending(x => x.Score)
-            .ToList();
-
-        var result = PickByYear(candidates.Select(x => x.Show), year);
+        var result = PickByYear(RankForFiling(db.TvShows.FindAll(), name, s => Directory.Exists(s.FolderPath)), year);
 
         logger.LogInformation("FindTvShow: '{Name}' (year: {Year}) -> Matched folder: '{Result}' (year: {ResultYear}, score: {Score})", 
             name, year, result?.Name ?? "none", result?.Year,
